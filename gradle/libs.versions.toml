@@ -6,7 +6,7 @@
 paper-api = "1.21.1-R0.1-SNAPSHOT"
 slimefun4 = "2024.3"
 # 原 pom: GuizhanLibPlugin 1.7.6（Maven Central 可解析，保留）
-guizhan-lib-plugin = "1.7.6"
+guizhan-lib-plugin = "3.1.0"
 # 原 pom: lombok 1.18.34，统一升到 1.18.48（旧版注解处理器在 JDK 26 上初始化失败）
 lombok = "1.18.48"
 
