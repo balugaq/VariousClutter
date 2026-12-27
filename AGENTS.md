@@ -17,10 +17,12 @@
 
 ## 技术栈与构建
 
-- Java **20**，Maven，`maven-shade-plugin` 打 fat jar（输出在 `target/`）。
-- 依赖（均为 `provided`，不打入 jar）：`paper-api 1.21.1`、`Slimefun4 2024.3`（jitpack）、`GuizhanLibPlugin 1.7.6`（汉化库）、Lombok。
-- 构建命令：`mvn clean package`（pom 的 defaultGoal 就是它）。
-- 源码编码 UTF-8；资源目录启用了 filtering（`.zip` 除外）。
+- Java **21**（`compileJava { options.release = 21 }`；原 Maven 为 Java 20，代码无需改动即可在 21 下编译），Gradle Kotlin DSL + `com.gradleup.shadow` 打 fat jar（输出在 `build/libs/`）。
+- 依赖（均声明为 `compileOnly`，不打入 jar，坐标见 `gradle/libs.versions.toml`）：`paper-api 1.21.1`、`Slimefun4 2024.3`（JitPack）、`GuizhanLibPlugin 1.7.6`（Maven Central，汉化库）、`lombok 1.18.48`（原 1.18.34，旧版注解处理器在 JDK 26 上失效）。Lombok 同时声明 `annotationProcessor`。
+- 构建命令：`gradle clean build`（仓库提供 wrapper，CI 用 `./gradlew clean build`）；产物 `build/libs/VariousClutter-<version>.jar`。
+- 版本号唯一来源：`gradle.properties` 的 `version=`；`plugin.yml` 写 `${version}`，由 `processResources` 的 `expand` 注入（不要改回 `${project.version}`）。
+- 源码编码 UTF-8；`processResources` 只对 `plugin.yml` 做版本替换，其余资源（`config.yml`）原样拷贝，新增资源若含 `${...}` 占位符需自行在 `build.gradle.kts` 里配置。
+- 仓库：仅 Maven Central、Paper、JitPack（旧的 `repo.metamechanists.org`、`sonatype` 等已删除，不要加回）。
 
 ## 目录结构
 
@@ -53,5 +55,5 @@ src/main/resources/              # plugin.yml、config.yml
 
 ## 验收
 
-- 改动后跑 `mvn clean package`，编译零错误、jar 产出正常才算完成。
+- 改动后跑 `gradle clean build`（或 `./gradlew clean build`），编译零错误、`build/libs/VariousClutter-<version>.jar` 产出正常，且 jar 内 `plugin.yml` 的 `version` 是实际版本号（不是 `${version}` 字面量）才算完成。
 - 涉及运行时行为（监听器、定时任务）的改动，静态检查通过后仍需服务端实测，不能只看编译结果。

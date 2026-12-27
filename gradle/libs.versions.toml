@@ -1,0 +1,24 @@
+# Gradle Version Catalog
+# 依赖集中管理：build.gradle.kts 里用 `libs.xxx` 引用。
+# alias 一律 kebab-case，Kotlin DSL 访问时自动转驼峰（如 `paper-api` → `libs.paper.api`）。
+
+[versions]
+paper-api = "1.21.1-R0.1-SNAPSHOT"
+slimefun4 = "2024.3"
+# 原 pom: GuizhanLibPlugin 1.7.6（Maven Central 可解析，保留）
+guizhan-lib-plugin = "1.7.6"
+# 原 pom: lombok 1.18.34，统一升到 1.18.48（旧版注解处理器在 JDK 26 上初始化失败）
+lombok = "1.18.48"
+
+shadow = "9.6.1"
+run-paper = "3.1.0"
+
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper-api" }
+slimefun4 = { module = "com.github.SlimefunGuguProject:Slimefun4", version.ref = "slimefun4" }
+guizhan-lib-plugin = { module = "net.guizhanss:GuizhanLibPlugin", version.ref = "guizhan-lib-plugin" }
+lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-paper" }

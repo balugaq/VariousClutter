@@ -3,5 +3,5 @@ main: com.balugaq.variousclutter.VariousClutter
 depend: [ Slimefun ]
 authors: [ balugaq ]
 website: https://github.com/balugaq/VariousClutter
-version: ${project.version}
+version: ${version}
 api-version: 1.20
