@@ -1,6 +1,6 @@
 name: VariousClutter
 main: com.balugaq.variousclutter.VariousClutter
-depend: [ Slimefun ]
+depend: [ Slimefun, GuizhanLibPlugin ]
 authors: [ balugaq ]
 website: https://github.com/balugaq/VariousClutter
 version: ${version}
