@@ -11,7 +11,7 @@ guizhan-lib-plugin = "1.7.6"
 lombok = "1.18.48"
 
 shadow = "9.6.1"
-run-paper = "3.1.0"
+run-paper = "3.2.0"
 
 [libraries]
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper-api" }
