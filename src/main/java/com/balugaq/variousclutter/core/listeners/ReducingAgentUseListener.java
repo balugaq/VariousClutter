@@ -3,7 +3,7 @@ package com.balugaq.variousclutter.core.listeners;
 import com.balugaq.variousclutter.implementation.slimefun.items.ReducingAgent;
 import com.balugaq.variousclutter.utils.Debug;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
-import net.guizhanss.guizhanlib.minecraft.helper.inventory.ItemStackHelper;
+import net.guizhanss.minecraft.guizhanlib.gugu.minecraft.helpers.inventory.ItemStackHelper;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
